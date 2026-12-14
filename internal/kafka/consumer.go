@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/OWNER/go-event-orders/internal/events"
-	"github.com/OWNER/go-event-orders/internal/platform/logging"
-	"github.com/OWNER/go-event-orders/internal/platform/metrics"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/logging"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/metrics"
 
 	"github.com/twmb/franz-go/pkg/kgo"
 	"go.opentelemetry.io/otel"

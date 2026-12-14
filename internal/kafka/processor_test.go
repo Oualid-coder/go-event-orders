@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OWNER/go-event-orders/internal/events"
-	"github.com/OWNER/go-event-orders/internal/platform/metrics"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/metrics"
 
 	"github.com/google/uuid"
 	"github.com/prometheus/client_golang/prometheus/testutil"

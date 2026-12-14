@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OWNER/go-event-orders/internal/platform/postgres"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/postgres"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"

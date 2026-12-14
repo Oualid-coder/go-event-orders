@@ -106,7 +106,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/OWNER/go-event-orders
+        - github.com/Oualid-coder/go-event-orders
 
 issues:
   max-issues-per-linter: 0

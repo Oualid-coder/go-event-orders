@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/OWNER/go-event-orders/internal/events"
-	"github.com/OWNER/go-event-orders/internal/inbox"
-	"github.com/OWNER/go-event-orders/internal/kafka"
-	"github.com/OWNER/go-event-orders/internal/outbox"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/inbox"
+	"github.com/Oualid-coder/go-event-orders/internal/kafka"
+	"github.com/Oualid-coder/go-event-orders/internal/outbox"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"

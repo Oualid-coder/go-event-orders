@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OWNER/go-event-orders/internal/payment"
+	"github.com/Oualid-coder/go-event-orders/internal/payment"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

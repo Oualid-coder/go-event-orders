@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OWNER/go-event-orders/internal/events"
-	"github.com/OWNER/go-event-orders/internal/kafka"
-	"github.com/OWNER/go-event-orders/internal/platform/metrics"
-	"github.com/OWNER/go-event-orders/internal/testutil"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/kafka"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/metrics"
+	"github.com/Oualid-coder/go-event-orders/internal/testutil"
 
 	"github.com/google/uuid"
 	promtest "github.com/prometheus/client_golang/prometheus/testutil"

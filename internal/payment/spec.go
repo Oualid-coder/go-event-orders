@@ -4,10 +4,10 @@ import (
 	"errors"
 	"time"
 
-	"github.com/OWNER/go-event-orders/internal/app"
-	"github.com/OWNER/go-event-orders/internal/events"
-	"github.com/OWNER/go-event-orders/internal/platform/config"
-	"github.com/OWNER/go-event-orders/migrations"
+	"github.com/Oualid-coder/go-event-orders/internal/app"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/config"
+	"github.com/Oualid-coder/go-event-orders/migrations"
 )
 
 // ConsumerGroup is the Kafka consumer group of the payment service.

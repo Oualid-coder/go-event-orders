@@ -3,7 +3,7 @@
 # credentials are configured here.
 
 image:
-  registry: ghcr.io/OWNER/go-event-orders
+  registry: ghcr.io/oualid-coder/go-event-orders
   # Defaults to the chart appVersion.
   tag: ""
   pullPolicy: IfNotPresent

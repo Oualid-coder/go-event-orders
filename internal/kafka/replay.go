@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/OWNER/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
 
 	"github.com/twmb/franz-go/pkg/kadm"
 	"github.com/twmb/franz-go/pkg/kgo"

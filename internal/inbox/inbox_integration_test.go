@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/OWNER/go-event-orders/internal/inbox"
-	"github.com/OWNER/go-event-orders/internal/testutil"
-	"github.com/OWNER/go-event-orders/migrations"
+	"github.com/Oualid-coder/go-event-orders/internal/inbox"
+	"github.com/Oualid-coder/go-event-orders/internal/testutil"
+	"github.com/Oualid-coder/go-event-orders/migrations"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"

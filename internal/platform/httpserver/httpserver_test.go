@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/OWNER/go-event-orders/internal/platform/httpserver"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/httpserver"
 
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/assert"

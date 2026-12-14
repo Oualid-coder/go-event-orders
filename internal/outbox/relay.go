@@ -8,9 +8,9 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/OWNER/go-event-orders/internal/kafka"
-	"github.com/OWNER/go-event-orders/internal/platform/logging"
-	"github.com/OWNER/go-event-orders/internal/platform/metrics"
+	"github.com/Oualid-coder/go-event-orders/internal/kafka"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/logging"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/metrics"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"

@@ -7,7 +7,7 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/OWNER/go-event-orders/internal/platform/logging"
+	"github.com/Oualid-coder/go-event-orders/internal/platform/logging"
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"

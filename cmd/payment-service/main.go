@@ -4,8 +4,8 @@ package main
 import (
 	"os"
 
-	"github.com/OWNER/go-event-orders/internal/app"
-	"github.com/OWNER/go-event-orders/internal/payment"
+	"github.com/Oualid-coder/go-event-orders/internal/app"
+	"github.com/Oualid-coder/go-event-orders/internal/payment"
 )
 
 func main() {

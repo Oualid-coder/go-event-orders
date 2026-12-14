@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/OWNER/go-event-orders/internal/order"
+	"github.com/Oualid-coder/go-event-orders/internal/order"
 
 	"github.com/stretchr/testify/assert"
 )

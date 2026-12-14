@@ -11,10 +11,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/OWNER/go-event-orders/internal/events"
-	"github.com/OWNER/go-event-orders/internal/order"
-	"github.com/OWNER/go-event-orders/internal/testutil"
-	"github.com/OWNER/go-event-orders/migrations"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/order"
+	"github.com/Oualid-coder/go-event-orders/internal/testutil"
+	"github.com/Oualid-coder/go-event-orders/migrations"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"

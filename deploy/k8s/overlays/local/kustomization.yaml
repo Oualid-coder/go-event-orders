@@ -11,13 +11,13 @@ resources:
 namespace: go-event-orders
 
 images:
-  - name: ghcr.io/OWNER/go-event-orders/order-service
+  - name: ghcr.io/oualid-coder/go-event-orders/order-service
     newName: go-event-orders/order-service
     newTag: local
-  - name: ghcr.io/OWNER/go-event-orders/payment-service
+  - name: ghcr.io/oualid-coder/go-event-orders/payment-service
     newName: go-event-orders/payment-service
     newTag: local
-  - name: ghcr.io/OWNER/go-event-orders/activation-service
+  - name: ghcr.io/oualid-coder/go-event-orders/activation-service
     newName: go-event-orders/activation-service
     newTag: local
 

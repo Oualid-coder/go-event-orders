@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/OWNER/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"

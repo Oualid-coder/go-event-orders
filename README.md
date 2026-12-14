@@ -1,6 +1,6 @@
 # go-event-orders
 
-[![CI](https://github.com/OWNER/go-event-orders/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/go-event-orders/actions/workflows/ci.yml)
+[![CI](https://github.com/Oualid-coder/go-event-orders/actions/workflows/ci.yml/badge.svg)](https://github.com/Oualid-coder/go-event-orders/actions/workflows/ci.yml)
 
 An event-driven order system in Go and Kafka: a user buys a paid option for a classified ad
 ("boost" bumps it to the top, "urgent" adds a badge), and three services carry the order from

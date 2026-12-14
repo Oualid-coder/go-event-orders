@@ -1,4 +1,4 @@
-module github.com/OWNER/go-event-orders
+module github.com/Oualid-coder/go-event-orders
 
 go 1.26.12
 

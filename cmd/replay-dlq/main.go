@@ -13,8 +13,8 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/OWNER/go-event-orders/internal/events"
-	"github.com/OWNER/go-event-orders/internal/kafka"
+	"github.com/Oualid-coder/go-event-orders/internal/events"
+	"github.com/Oualid-coder/go-event-orders/internal/kafka"
 )
 
 func main() {

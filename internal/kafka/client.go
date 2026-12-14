@@ -15,7 +15,7 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-const tracerName = "github.com/OWNER/go-event-orders/kafka"
+const tracerName = "github.com/Oualid-coder/go-event-orders/kafka"
 
 // Producer publishes messages synchronously. The underlying client is
 // idempotent and waits for all in-sync replicas (franz-go defaults), so an
