@@ -1,0 +1,7 @@
+# Only cmd/, internal/, migrations/ and go.{mod,sum} are needed to build.
+*
+!cmd
+!internal
+!migrations
+!go.mod
+!go.sum
