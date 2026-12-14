@@ -1,0 +1,79 @@
+# Kafka and PostgreSQL are NOT deployed by this chart: they are external
+# dependencies (managed services or operators). Only their addresses and
+# credentials are configured here.
+
+image:
+  registry: ghcr.io/OWNER/go-event-orders
+  # Defaults to the chart appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+kafka:
+  brokers: kafka.example.internal:9092
+  # Topics are provisioned with the cluster; enable only on throwaway setups.
+  ensureTopics: false
+
+config:
+  logLevel: info
+  shutdownTimeout: 20s
+  consumer:
+    maxAttempts: 5
+    backoffBase: 200ms
+    backoffMax: 5s
+  outbox:
+    pollInterval: 250ms
+    batchSize: 100
+
+# Must exceed config.shutdownTimeout.
+terminationGracePeriodSeconds: 30
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 128Mi
+
+# One entry per service. `database.existingSecret` must hold the connection
+# string under the key `url`.
+services:
+  order-service:
+    replicas: 2
+    # Exposes the public API through a ClusterIP Service.
+    api: true
+    database:
+      existingSecret: order-service-database
+    env: {}
+  payment-service:
+    replicas: 2
+    api: false
+    database:
+      existingSecret: payment-service-database
+    env:
+      PSP_FAILURE_RATE: "0.1"
+  activation-service:
+    replicas: 2
+    api: false
+    database:
+      existingSecret: activation-service-database
+    env: {}
+
+# EXAMPLE ONLY: creates the database Secrets from the placeholder URLs below.
+# Keep disabled outside throwaway clusters and inject real Secrets from a
+# secret manager instead.
+exampleSecrets:
+  create: false
+  urls:
+    order-service: postgres://orders:change-me@postgres.example.internal:5432/orders?sslmode=require
+    payment-service: postgres://payments:change-me@postgres.example.internal:5432/payments?sslmode=require
+    activation-service: postgres://activations:change-me@postgres.example.internal:5432/activations?sslmode=require
+
+networkPolicy:
+  enabled: true
+  # Namespace allowed to reach the order API.
+  ingressNamespace: ingress-nginx
+  # Namespace allowed to scrape /metrics.
+  monitoringNamespace: monitoring
+  # CIDR of the external PostgreSQL and Kafka endpoints.
+  dependenciesCIDR: 0.0.0.0/0

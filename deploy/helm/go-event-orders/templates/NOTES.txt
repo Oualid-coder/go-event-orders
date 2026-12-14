@@ -1,0 +1,10 @@
+go-event-orders is deployed in namespace {{ .Release.Namespace }}.
+
+Kafka and PostgreSQL are external to this chart:
+  - Kafka brokers: {{ .Values.kafka.brokers }}
+  - Database URLs: read from the Secrets referenced in .Values.services.*.database.existingSecret
+
+Try the API:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/order-service 8080:80
+  curl -X POST localhost:8080/orders -H 'Idempotency-Key: demo-1' \
+    -d '{"listing_id":"7b0d1f0e-3c1a-4f6e-9a57-1f1f0a3b2c4d","user_id":"0d9a7c56-1b2e-4d3f-8a9b-5c6d7e8f9a0b","option_type":"boost"}'
