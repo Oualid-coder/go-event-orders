@@ -18,6 +18,10 @@ import (
 // endpoint no trace is started: only a trace context received from a caller
 // is forwarded.
 //
+// endpoint is the value of OTEL_EXPORTER_OTLP_ENDPOINT. The exporter reads
+// that variable (and the other standard OTEL_EXPORTER_OTLP_* settings)
+// itself, as defined by the OpenTelemetry specification.
+//
 // The returned function flushes pending spans and must be called on shutdown.
 func Setup(ctx context.Context, serviceName, endpoint string) (func(context.Context) error, error) {
 	otel.SetTextMapPropagator(propagation.TraceContext{})
@@ -25,7 +29,7 @@ func Setup(ctx context.Context, serviceName, endpoint string) (func(context.Cont
 		return func(context.Context) error { return nil }, nil
 	}
 
-	exporter, err := otlptracehttp.New(ctx, otlptracehttp.WithEndpointURL(endpoint))
+	exporter, err := otlptracehttp.New(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("create OTLP exporter: %w", err)
 	}

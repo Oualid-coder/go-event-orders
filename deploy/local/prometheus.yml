@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: order-service
+    static_configs:
+      - targets: ["order-service:8080"]
+  - job_name: payment-service
+    static_configs:
+      - targets: ["payment-service:8080"]
+  - job_name: activation-service
+    static_configs:
+      - targets: ["activation-service:8080"]

@@ -1,0 +1,120 @@
+# Local environment: `make up`, then `make demo`.
+# Host ports live in the 1xxxx range to stay clear of other local projects.
+# Credentials below are local placeholders, not secrets.
+
+x-service: &service
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redpanda:
+      condition: service_healthy
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-service-env: &service-env
+  KAFKA_BROKERS: redpanda:9092
+  # Topics are created by the services locally; in Kubernetes they are
+  # provisioned with the cluster and this stays false.
+  KAFKA_ENSURE_TOPICS: "true"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  LOG_LEVEL: info
+
+services:
+  order-service:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: order-service
+    image: go-event-orders/order-service:local
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgres://orders:orders@postgres:5432/orders?sslmode=disable
+    ports:
+      - "18080:8080"
+
+  payment-service:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: payment-service
+    image: go-event-orders/payment-service:local
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgres://payments:payments@postgres:5432/payments?sslmode=disable
+      # 0 keeps `make demo` deterministic. Try `PSP_FAILURE_RATE=1 make up`
+      # to watch orders fail.
+      PSP_FAILURE_RATE: ${PSP_FAILURE_RATE:-0}
+    ports:
+      - "18081:8080"
+
+  activation-service:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: activation-service
+    image: go-event-orders/activation-service:local
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgres://activations:activations@postgres:5432/activations?sslmode=disable
+    ports:
+      - "18082:8080"
+
+  postgres:
+    image: postgres:16.16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./deploy/local/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "15432:5432"
+    healthcheck:
+      # The init script runs on a temporary server; only the final one
+      # listens on TCP, so probe over TCP.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d activations"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v26.2.2@sha256:468bd13a9f2bd24794cb7fddc867c767fb1008b9a07b297b89fde48c564d7d96
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+    ports:
+      - "19092:19092" # Kafka API from the host
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  redpanda-console:
+    image: docker.redpanda.com/redpandadata/console:v3.15.0@sha256:aa055a971965606f89c00cc2367e38c95f93f0cb3a4ff96701cbb117af8e23f8
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    ports:
+      - "18085:8080"
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
+    ports:
+      - "16686:16686" # UI
+
+  prometheus:
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    volumes:
+      - ./deploy/local/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "19090:9090"
