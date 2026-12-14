@@ -1,0 +1,113 @@
+version: "2"
+
+run:
+  timeout: 5m
+  # Lint the integration tests too.
+  build-tags:
+    - integration
+
+linters:
+  default: none
+  enable:
+    # Correctness
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - ineffassign
+    - bodyclose
+    - contextcheck
+    - durationcheck
+    - errchkjson
+    - errorlint
+    - exhaustive
+    - fatcontext
+    - makezero
+    - nilerr
+    - nilnil
+    - noctx
+    - reassign
+    - rowserrcheck
+    - spancheck
+    - sqlclosecheck
+    - wastedassign
+    # Security
+    - gosec
+    # Style and maintainability
+    - canonicalheader
+    - copyloopvar
+    - errname
+    - gocritic
+    - gocyclo
+    - intrange
+    - mirror
+    - misspell
+    - nolintlint
+    - perfsprint
+    - prealloc
+    - predeclared
+    - revive
+    - sloglint
+    - testifylint
+    - thelper
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - usetesting
+    - whitespace
+  settings:
+    errcheck:
+      check-type-assertions: true
+    exhaustive:
+      default-signifies-exhaustive: true
+    gocyclo:
+      min-complexity: 15
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment # readability of struct layout wins over a few bytes
+        - shadow # re-declaring err in a narrower scope is idiomatic Go
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+        - name: context-as-argument
+        - name: error-return
+        - name: error-strings
+        - name: error-naming
+        - name: receiver-naming
+        - name: unused-parameter
+        - name: var-naming
+        - name: early-return
+        - name: indent-error-flow
+    testifylint:
+      disable:
+        - require-error # assert is the right call inside goroutines and cleanups
+    sloglint:
+      context: scope # always log with the context: it carries order_id and event_id
+      static-msg: true
+      key-naming-case: snake
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - bodyclose
+          - errcheck
+          - gosec
+          - noctx
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/OWNER/go-event-orders
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
