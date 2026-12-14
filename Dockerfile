@@ -3,8 +3,8 @@
 #
 # Base images are pinned by digest: a tag can be re-pushed, a digest cannot.
 
-# golang:1.26.2-alpine3.23
-FROM golang@sha256:f85330846cde1e57ca9ec309382da3b8e6ae3ab943d2739500e08c86393a21b1 AS build
+# golang:1.26.12-alpine3.24 — same Go version as go.mod
+FROM golang@sha256:331a6c8bb44067c328e5bf9b1dece056b1583432ece8f14fd160166c12fc98ef AS build
 WORKDIR /src
 
 # Dependencies first: this layer is rebuilt only when go.mod/go.sum change.
