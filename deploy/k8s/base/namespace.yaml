@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: go-event-orders
+  labels:
+    # Enforce the "restricted" Pod Security Standard on the namespace.
+    pod-security.kubernetes.io/enforce: restricted

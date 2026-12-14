@@ -1,0 +1,42 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Local cluster (kind, minikube, Docker Desktop): one replica, locally
+# built images, example Secrets. PostgreSQL and Kafka stay external: set
+# their addresses in secrets.example.yaml and in the ConfigMap patch below.
+resources:
+  - ../../base
+  - secrets.example.yaml
+
+namespace: go-event-orders
+
+images:
+  - name: ghcr.io/OWNER/go-event-orders/order-service
+    newName: go-event-orders/order-service
+    newTag: local
+  - name: ghcr.io/OWNER/go-event-orders/payment-service
+    newName: go-event-orders/payment-service
+    newTag: local
+  - name: ghcr.io/OWNER/go-event-orders/activation-service
+    newName: go-event-orders/activation-service
+    newTag: local
+
+replicas:
+  - name: order-service
+    count: 1
+  - name: payment-service
+    count: 1
+  - name: activation-service
+    count: 1
+
+patches:
+  - target:
+      kind: ConfigMap
+      name: go-event-orders-config
+    patch: |-
+      - op: replace
+        path: /data/KAFKA_ENSURE_TOPICS
+        value: "true"
+      - op: replace
+        path: /data/LOG_LEVEL
+        value: debug
