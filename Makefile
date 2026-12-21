@@ -6,6 +6,7 @@ TRIVY_IMAGE           := aquasec/trivy:0.77.0
 HELM_IMAGE            := alpine/helm:4.3.3
 KUBECONFORM_IMAGE     := ghcr.io/yannh/kubeconform:v0.8.0
 KUBERNETES_VERSION    := 1.34.0
+TERRAFORM_IMAGE       := hashicorp/terraform:1.17.3
 
 SERVICES := order-service payment-service activation-service
 COMPOSE  := docker compose
@@ -91,5 +92,40 @@ k8s-validate: ## Validate the Kustomize and Helm manifests against the Kubernete
 	kubectl kustomize deploy/k8s/overlays/local | $(KUBECONFORM)
 	$(HELM) template go-event-orders go-event-orders | $(KUBECONFORM)
 
+## --- Terraform --------------------------------------------------------------
+
+# Terraform runs from its pinned image, like the other tools. CHECKPOINT_DISABLE
+# turns off its call to HashiCorp's version-check service.
+TERRAFORM        := docker run --rm -e CHECKPOINT_DISABLE=1 -e TF_IN_AUTOMATION=1 -v "$(CURDIR):/workspace" -w /workspace/terraform
+# plan, apply and destroy drive the local Docker daemon through its socket.
+TERRAFORM_DOCKER := $(TERRAFORM) -v /var/run/docker.sock:/var/run/docker.sock $(TERRAFORM_IMAGE)
+TERRAFORM_INIT   := init -input=false -lockfile=readonly
+
+.PHONY: tf-fmt
+tf-fmt: ## Check the formatting of the Terraform files
+	$(TERRAFORM) $(TERRAFORM_IMAGE) fmt -check -diff -recursive
+
+.PHONY: tf-validate
+tf-validate: ## Validate the Terraform configuration (downloads the pinned providers, no Docker daemon needed)
+	$(TERRAFORM) $(TERRAFORM_IMAGE) $(TERRAFORM_INIT) -backend=false
+	$(TERRAFORM) $(TERRAFORM_IMAGE) validate
+
+.PHONY: tf-lock
+tf-lock: ## Rewrite .terraform.lock.hcl after a provider version change (review the diff)
+	$(TERRAFORM) $(TERRAFORM_IMAGE) providers lock -platform=linux_amd64 -platform=linux_arm64 -platform=darwin_amd64 -platform=darwin_arm64
+
+.PHONY: tf-plan
+tf-plan: ## Show what Terraform would change and save it to terraform/tfplan
+	$(TERRAFORM_DOCKER) $(TERRAFORM_INIT)
+	$(TERRAFORM_DOCKER) plan -input=false -out=tfplan
+
+.PHONY: tf-apply
+tf-apply: ## Apply exactly the plan saved by `make tf-plan` (local PostgreSQL and Redpanda)
+	$(TERRAFORM_DOCKER) apply -input=false tfplan
+
+.PHONY: tf-destroy
+tf-destroy: ## Delete everything Terraform created, including the PostgreSQL volume
+	$(TERRAFORM_DOCKER) destroy -input=false -auto-approve
+
 .PHONY: check
-check: lint test vuln helm-lint k8s-validate ## Everything CI runs, except the integration tests and the image scan
+check: lint test vuln helm-lint k8s-validate tf-fmt tf-validate ## Everything CI runs, except the integration tests and the image scan

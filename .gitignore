@@ -10,11 +10,15 @@ coverage.*
 .env.*
 !.env.example
 
+# Terraform: provider cache, saved plans and local state (the state holds the
+# generated database password in clear text). .terraform.lock.hcl IS committed.
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfvars
+
 # Editor / OS
 .idea/
 .vscode/
 .DS_Store
-
-# Local working notes (not part of the published project)
-CLAUDE.md
-docs/learn/

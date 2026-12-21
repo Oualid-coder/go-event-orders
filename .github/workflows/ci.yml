@@ -86,3 +86,15 @@ jobs:
           persist-credentials: false
       - run: make helm-lint
       - run: make k8s-validate
+
+  terraform:
+    name: terraform fmt and validate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Formatting, then a full validation against the pinned providers, whose
+      # checksums must match terraform/.terraform.lock.hcl. Nothing is applied.
+      - run: make tf-fmt
+      - run: make tf-validate
